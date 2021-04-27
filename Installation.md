@@ -11,7 +11,7 @@ To build the ROS package, [create a catkin workspace](http://wiki.ros.org/catkin
 cd src
 git clone git@github.com:pvangoor/eqf_vio.git
 cd ..
-catkin_make -DCMakeBuildType=RelWithDebInfo -j8
+catkin_make -DCMAKE_BUILD_TYPE=RelWithDebInfo -j8
 source devel/setup.bash
 ```
 
@@ -27,7 +27,7 @@ git clone git@github.com:pvangoor/eqf_vio.git
 cd eqf_vio
 mkdir build
 cd build
-cmake .. -DCMakeBuildType=RelWithDebInfo -DBUILD_WITH_ROS=OFF
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_WITH_ROS=OFF
 make -j8
 ```
 The executables will now appear in the build directory as `eqf_vio` and `eqf_vio_gift`.

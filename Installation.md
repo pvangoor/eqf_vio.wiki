@@ -23,7 +23,7 @@ git clone git@github.com:pvangoor/eqf_vio.git
 cd eqf_vio
 mkdir build
 cd build
-cmake .. -DCMakeBuildType=RelWithDebInfo
+cmake .. -DCMakeBuildType=RelWithDebInfo -DBUILD_WITH_ROS=OFF
 cmake --build .
 ```
 The executables will now appear in the build directory as `eqf_vio` and `eqf_vio_gift`.

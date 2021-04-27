@@ -11,7 +11,7 @@ To build the ROS package, [create a catkin workspace](http://wiki.ros.org/catkin
 cd src
 git clone git@github.com:pvangoor/eqf_vio.git
 cd ..
-catkin_make -DCMakeBuildType=RelWithDebInfo
+catkin_make -DCMakeBuildType=RelWithDebInfo -j8
 source devel/setup.bash
 ```
 
@@ -28,6 +28,10 @@ cd eqf_vio
 mkdir build
 cd build
 cmake .. -DCMakeBuildType=RelWithDebInfo -DBUILD_WITH_ROS=OFF
-cmake --build .
+make -j8
 ```
 The executables will now appear in the build directory as `eqf_vio` and `eqf_vio_gift`.
+
+## Notes
+
+In both building with `catkin_make` or with regular `make`, the suggested commands above include a flag `-j8`. This enables the compiler to parallelise the compilation using up to 8 threads. This can cause problems on weaker machines, but this can usually be fixed by setting a smaller value such as `-j4`.

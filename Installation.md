@@ -1,3 +1,7 @@
+# Important
+
+The feature tracking library GIFT and the EqF VIO code are both set up to take advantage of the `-march=native` flag when compiled in anything other than debug mode. However, due the alignment of data in eigen, code compiled with `-march=native` may not be compatible with code that is not compiled using the same flags. Therefore, if you wish to run EqF VIO with GIFT in Debug, they should both be compiled in debug mode. Likewise, if you wish to run EqF VIO with GIFT in Release or RelWithDebInfo (recommended), they should both be compiled in the same mode as well.
+
 # ROS Package
 
 The standard build method for this code is as a ROS package, although it is also possible to build using cmake directly.
